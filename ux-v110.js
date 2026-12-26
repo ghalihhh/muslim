@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const $=x=>document.getElementById(x);
- const keys=['bekal-v1','mimbar12','bekal-ibadah-v1','ib8-size','ib8-arti','ib8-pin','ib8-daily','ib8-tas','ib8-bookmarks','muslim-agenda-v1','muslim-knowledge-v1','muslim-events-v1'];
+ const keys=['bekal-v1','mimbar12','bekal-ibadah-v1','ib8-size','ib8-arti','ib8-latin','ib8-pin','ib8-daily','ib8-tas','ib8-bookmarks','muslim-agenda-v1','muslim-knowledge-v1','muslim-events-v1'];
  let eraseConfirm=false,locationConfirm=false;
  const read=(key)=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
  function refreshResume(){

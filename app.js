@@ -68,7 +68,7 @@
     w.addEventListener('statechange',()=>{if(w.state==='installed'){announce();if(!r.waiting)status('Cache selesai disiapkan.')}else if(w.state==='redundant')status('Pembaruan gagal. Versi lama tetap tersedia.')})
    });
    await navigator.serviceWorker.ready;
-   if(!r.waiting){const has=await caches.has('muslim-'+new URL(r.scope).pathname+'-1.5.0');status(has?'Cache siap; modul teks dapat digunakan offline; murottal memerlukan internet.':'Cache belum lengkap. Sambungkan internet lalu muat ulang.')}
+   if(!r.waiting){const has=await caches.has('muslim-'+new URL(r.scope).pathname+'-1.7.0');status(has?'Cache siap; teks, Latin, panduan salat dan adzan dapat digunakan offline; murottal memerlukan internet.':'Cache belum lengkap. Sambungkan internet lalu muat ulang.')}
   }).catch(()=>status('Cache offline belum siap. Coba muat ulang melalui HTTPS.'));
  }else status('Instalasi dan cache offline memerlukan HTTPS atau localhost.');
 })();

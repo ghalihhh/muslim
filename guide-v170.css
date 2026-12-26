@@ -1,0 +1,21 @@
+#guide .inner{padding:16px;display:grid;gap:12px}
+#guide .guideControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#guide .guideControls button{min-height:44px;flex:1}
+#guideSelect{width:100%;font:inherit;min-height:44px;padding:8px;border-radius:10px}
+#guideProgress{width:100%;accent-color:var(--green)}
+.guideCard{padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow-wrap:anywhere}
+.guideCard h3{color:var(--green);margin:0 0 10px;font-size:1.15rem}
+.guideCard p{margin:.65rem 0}
+.guideCard .guideArabic{font:1.9rem/2 AmiriQ,'Traditional Arabic',serif;direction:rtl;text-align:right}
+.guideLatin,.knowledgeLatin{color:var(--green);font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.guideMeaning{color:var(--muted);font-size:.95rem;padding-bottom:.65rem;border-bottom:1px solid var(--line)}
+.guideNoLatin .guideLatin,.guideNoMeaning .guideMeaning{display:none}
+#guide .guideHelp{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+#guide .guideHelp summary{cursor:pointer;font-weight:600}
+#catalog #amenu{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:900px){#catalog #amenu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){#guide .inner{padding:12px}.guideCard{padding:12px}.guideCard .guideArabic{font-size:1.65rem}}
+
+.readerLatinControls{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line)}
+.readerLatinControls button{min-height:40px}
+.readerLatinControls span{font-size:12px}

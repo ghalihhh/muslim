@@ -1,9 +1,30 @@
-# Muslim v1.5.0 — Islamic Calendar & Events
+# Muslim v1.7.0 — Prayer Learning & Arabic–Latin
 **Sahabat Ibadah, Setiap Hari** · 26 Desember 2026
 
 Aplikasi web statis berbahasa Indonesia. Tanpa akun, iklan, backend, API wajib, atau biaya layanan aplikasi. Target: https://ghalihhh.github.io/muslim/
 
-## Pembaruan v1.5.0 — kandidat, belum dipublikasikan
+## Pembaruan v1.7.0 — kandidat, belum dipublikasikan
+
+Basis: paket v1.6.0. Seluruh fitur, data lama, rekaman adzan dan kompas tetap tersedia.
+
+- Panduan salat fardu: Subuh (2 rakaat), Zuhur/Asar/Isya (4), Magrib (3). Mode langkah dan lihat semua, posisi rakaat, persiapan bersuci, niat dalam hati, bacaan pembuka, Al-Fatihah pada setiap rakaat, contoh surah Al-Ikhlas, rukuk, iktidal, dua sujud, duduk antara dua sujud, tasyahud awal/akhir, salawat dan salam. Bacaan Arab, Latin, makna dan rujukan hadis; toggle Latin dan arti terpisah. Contoh satu rangkaian umum, bukan fatwa atau daftar semua varian mazhab. Qunut Subuh disebut sebagai varian; lafal qunut belum disertakan.
+- Seluruh 114 surah dan 6.236 ayat mendapat Latin Indonesia dari Quran JSON id-skb; dipasangkan berdasarkan ID surah/ayat dengan teks lama (data terpisah, teks Arab dan terjemahan tidak diubah). Sumber menghasilkan transliterasi mesin berdasarkan teks Kemenag dan belum ditelaah ahli. Tidak diklaim sebagai transliterasi resmi Kemenag atau pengganti tajwid. Telaah dengan guru dan LPMQ sebelum rilis publik dianjurkan.
+- Latin juga ditampilkan pada ayat dalam dzikir, doa berbasis ayat, ayat tersimpan dan hasil pencarian. Tambahan pencarian Latin; sakelar Latin terpisah dari arti pada reader. Preferensi baru ib8-latin disimpan lokal dan tercakup dalam hapus data Muslim. Doa dan tasbih non-Quran sudah memiliki Latin, 1.158 blok utama Arab khutbah memiliki Latin; Asmaul Husna sudah bernama Latin dan 20 hadis kini memiliki Latin pendamping.
+- 28 aset ter-cache, termasuk data Latin dan panduan. Data Quran dan Latin dimuat ketika diperlukan, bukan saat beranda pertama dibuka.
+- Rujukan, batasan dan audit: tests/SOURCES-v170.md dan tests/AUDIT-v170.md.
+
+## Riwayat pembaruan v1.6.0
+
+Basis: paket v1.5.0 yang dilaporkan berfungsi oleh pemilik aplikasi. Seluruh modul, data dan kunci penyimpanan lama dipertahankan.
+
+- Kiblat kompas bergerak: izin sensor diminta saat tombol ditekan, khususnya Safari iPhone/iPad. Mengutamakan webkitCompassHeading, termasuk 0°; alternatif hanya orientasi absolut. Menolak sensor relatif, akurasi iOS buruk, posisi miring atau layar lanskap. Diagram tetap tetap tersedia.
+- Atur lokasi aktual atau pilih kota. Di iPhone/iPad buka melalui HTTPS, tekan Kiblat → Aktifkan kompas → Izinkan. Gunakan posisi potret, ponsel mendatar, jauh dari magnet/logam. Panah emas menunjukkan perkiraan kiblat relatif terhadap perangkat. Arah sensor dapat berupa utara magnetik; jangan menganggap presisi survei atau koreksi deklinasi magnetik. Periksa dengan kompas utara sejati dan arah saf masjid.
+- Adzan: tombol beranda, dua rekaman MP3 lokal (reguler menggunakan rekaman Zuhur; Subuh menggunakan rekaman Fajr), kontrol pemutar dan berhenti. Internet tidak diperlukan setelah seluruh cache selesai. Metadata dan dekode audio diperiksa, namun pelafalan belum ditelaah oleh penelaah agama; sumber dan status hak dicatat di audio/SOURCES.md.
+- Pengingat adzan opt-in setiap sesi, diuji melalui tombol aktivasi. Hanya selama halaman aktif, mengikuti lokasi/metode aktual yang dipilih dan lima waktu salat (bukan Terbit). Tidak mengejar jadwal yang terlewat, tidak menyela murottal yang sedang berbunyi. Browser dapat tetap menolak autoplay; bukan alarm latar belakang, layar terkunci, atau saat aplikasi ditutup. Tekan Hentikan untuk menghentikan uji audio tanpa mematikan pengingat; tekan Nonaktifkan pengingat untuk mematikan jadwal.
+- Cache rilis 1.6.0 dengan 25 aset, MP3 lengkap serta respons HTTP Range dari cache (206/416) untuk browser yang meminta sebagian file, terutama Safari. Status kesiapan cache diperbarui; pengambilan sensor tetap lokal, tidak disimpan atau dikirim ke server.
+- Setelah unggah, di Tentang & instalasi pilih pembaruan bila tersedia. Muat ulang setelah seluruh cache siap. Uji adzan manual, pengingat dan izin kompas pada perangkat nyata.
+
+## Riwayat pembaruan v1.5.0
 
 Basis: paket kandidat v1.4.0; tidak mengasumsikan versi sebelumnya telah dipublikasikan. Konten dan seluruh modul lama dipertahankan.
 
@@ -67,13 +88,13 @@ Basis: snapshot ZIP repositori ghalihhh/muslim branch main, commit `20e735441b00
 - **Doa** — 22 pilihan, dua doa hadis dengan Arab, Latin, dan arti; 20 pilihan ayat Al-Qur’an dengan Arab dan terjemahan.
 - **Tasbih** — lima pilihan bacaan, penghitung terpisah, target 33/34/100 atau bebas, kurangi/reset, penyimpanan lokal.
 - **Kalender** — tampilan Gregorian/Hijriah sipil per bulan dan tautan ke jadwal salat tanggal pilihan.
-- **PWA** — cache lokal aplikasi dan ikon pemasangan; sumber eksternal hanya dibuka jika pengguna mengeklik tautan atau memilih memutar murottal.
+- **PWA** — cache lokal aplikasi, audio adzan dan ikon pemasangan; sumber eksternal hanya dibuka jika pengguna mengeklik tautan atau memilih memutar murottal.
 
 ## Publikasi melalui GitHub Pages
 
 1. Ekstrak ZIP. Isi root ZIP harus menjadi root repositori, bukan subfolder tambahan.
 2. Buka https://github.com/ghalihhh/muslim atau buat repositori bernama `muslim` jika belum ada. Periksa terlebih dahulu jika repositori sudah berisi file yang harus dipertahankan.
-3. **Untuk menguji tanpa publikasi, jalankan lokal terlebih dahulu.** Jika mengganti situs publik, commit ke main akan memicu deployment; lakukan hanya setelah paket disetujui. Unggah semua file termasuk folder `icons/` dan `.nojekyll` ke branch `main`. Commit changes. Folder `tests/` opsional untuk situs, tetapi sebaiknya dipertahankan untuk pengembangan.
+3. **Untuk menguji tanpa publikasi, jalankan lokal terlebih dahulu.** Jika mengganti situs publik, commit ke main akan memicu deployment; lakukan hanya setelah paket disetujui. Unggah semua file termasuk folder `icons/`, `audio/` dan `.nojekyll` ke branch `main`. Commit changes. Folder `tests/` opsional untuk situs, tetapi sebaiknya dipertahankan untuk pengembangan.
 4. Jika GitHub Pages sudah aktif, jangan mengubah konfigurasi yang berfungsi. Pada repositori baru, pada **Settings → Pages**, pilih sumber **Deploy from a branch**, branch **main**, folder **/(root)**, simpan.
 5. Setelah deployment selesai, buka https://ghalihhh.github.io/muslim/ melalui HTTPS. Periksa status instalasi/cache di **Tentang & instalasi**.
 6. Uji ulang di perangkat nyata: Android Chrome, iOS Safari, desktop; setelah kunjungan pertama berhasil, matikan koneksi dan buka ulang. Pada iOS gunakan Bagikan → Tambah ke Layar Utama.
@@ -83,7 +104,7 @@ Alternatif Git dari folder hasil ekstrak (gunakan hanya untuk repo baru; jangan 
 ```bash
 git init -b main
 git add .
-git commit -m "Release Muslim v1.5.0"
+git commit -m "Release Muslim v1.7.0"
 git remote add origin https://github.com/ghalihhh/muslim.git
 git push -u origin main
 ```
@@ -108,6 +129,9 @@ node tests/audio-sim.cjs
 node tests/agenda-sim.cjs
 node tests/knowledge-sim.cjs
 node tests/events-sim.cjs
+node tests/prayer-sim.cjs
+node tests/prayer-ui-sim.cjs
+node tests/guide-sim.cjs
 python tests/http-assets.py
 ```
 
@@ -119,7 +143,7 @@ node tests/smoke.cjs
 ```
 Untuk Chromium yang sudah ada, set CHROMIUM_PATH ke executable sebelum menjalankan smoke test. Jangan commit node_modules. Script smoke menyediakan server lokal dengan subpath /muslim/ dan menulis tangkapan layar ke /tmp.
 
-**Status saat pengemasan:** Situs publik v1.0.0 berhasil dibuka dan modul dasar diperiksa di browser. Paket baru v1.5.0 lulus uji hash artikel dan Quran, sintaks, penghitungan salat/kiblat, serta simulasi reader, navigasi, preferensi, kalender, manifest, cache, siklus pembaruan, koleksi ayat, pencarian doa dan logika murottal, agenda harian, pengingat visual, serta pustaka (jumlah nama/hadis, pencarian, filter, penyimpanan, dan pagination). 21 aset diverifikasi melalui HTTP lokal. Pengujian kalender, kegiatan dan format iCalendar lulus simulasi. Streaming langsung belum diuji. Lihat `tests/TEST-RESULTS.txt`. Browser end-to-end versi baru belum dapat dijalankan: Chromium lokal tidak tersedia, unduhan runtime gagal, dan browser terpisah tidak dapat membuka localhost. Uji visual ukuran layar, GPS, cetak, nyata reload offline, instalasi perangkat, dan pembaruan dari versi lama harus diverifikasi sebelum produksi. Paket ini kandidat rilis yang belum dipublikasikan.
+**Status saat pengemasan v1.7.0:** Uji sintaks, hash naskah dan Quran, kecocokan 6.236 Latin, simulasi panduan salat, reader, fitur sebelumnya, cache 28 aset, MP3 Range, HTTP lokal dan ZIP lulus. Browser asli belum diuji karena runtime tidak tersedia. Pelafalan dan varian fiqih perlu telaah ahli sebelum publikasi. Lihat `tests/TEST-RESULTS.txt`.
 
 **Uji manual sebelum main:** buka kalender, lompat ke 6 Januari 2027 (perkiraan sipil 27 Rajab 1448, bukan tanggal resmi), tambah/ubah/hapus kegiatan, cek titik penanda, bandingkan dengan kalender pemerintah resmi, unduh .ics dan impor secara manual pada aplikasi kalender. Periksa jam, tanggal, Unicode, dan ekspor catatan pribadi.  buka Pustaka Islam, cari 99, nama Arab, kata arti, hadis 5971, pilih tema Keluarga, simpan/hapus dan reload offline. Uji pembacaan Arab, tombol rujukan, layar kecil dan mode gelap.  buka agenda, tambah/ubah/hapus aktivitas, beri tanda, mundur satu tanggal, pilih tanggal dari kalender, isi jam yang sudah tiba dan abaikan pengingat, reload dan buka offline. Uji perangkat dengan jam yang berbeda dan saat pergantian tanggal; pengingat hanya tampil di beranda saat aplikasi aktif.  uji lebar 320/360/390 px dan desktop, buka seluruh modul, ubah ukuran bacaan, coba tema 52 dan tautan langsung, cari 2:255 dan kata "sabar", tandai Qur’an dan khutbah, simpan dua ayat berbeda, buka koleksi, hapus salah satu, cari doa Yunus, coba murottal kedua qari dan tiga mode (uji juga stop, perpindahan surah, tutup dialog dan offline), pindah halaman, pilih lokasi serta cek kalender. Pastikan progress/tasbih tetap setelah reload; matikan jaringan setelah cache siap, reload, dan buka Quran serta khutbah. Uji Chrome Android, Safari iOS dan desktop. Verifikasi metode serta jadwal dengan otoritas/masjid setempat.
 

@@ -1,0 +1,14 @@
+.prayer-panel{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.prayer-panel h3{margin:0 0 .4rem;font-size:1.1rem}
+.prayer-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.prayer-actions button{flex:1 1 auto;min-height:44px}
+#adhanPlayer{width:100%;margin:.5rem 0}
+#armAdhan{width:100%;min-height:44px;margin:.5rem 0}
+#armAdhan[aria-pressed=true]{border:2px solid var(--gold);font-weight:700}
+#compassStatus,#adhanStatus{font-size:.9rem;overflow-wrap:anywhere}
+#compassTurn{font-weight:700;text-align:center;font-size:1.05rem}
+#adhanPanel summary{cursor:pointer;font-size:.9rem}
+#dial{max-width:100%;margin-inline:auto}
+#daily{grid-template-columns:1fr repeat(4,auto)}
+@media(max-width:780px){#daily{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){#daily{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.0 — 2026-12-26 (kandidat)
+- Panduan salat fardu 5 waktu dengan langkah otomatis 2/3/4 rakaat, Arab, Latin, arti, rujukan, mode baca semua dan toggle.
+- Latin Indonesia untuk 6.236 ayat dari Quran JSON id-skb, serta dzikir, doa, koleksi ayat, pencarian dan 20 hadis.
+- Teks lama dan rekaman adzan tetap identik. Cache 28 aset, data Latin lokal; tidak ada request API baru.
+- Uji data dan simulasi lulus; verifikasi ahli dan browser fisik masih diperlukan. Belum dipublikasikan.
+
+## 1.6.0 — 2026-12-26 (kandidat)
+- Kiblat: sensor absolut dan izin Safari iOS, posisi potret/mendatar, fallback diagram tetap.
+- Adzan reguler dan Subuh lokal, kontrol manual serta pengingat opt-in saat halaman aktif; tidak menjamin alarm latar belakang.
+- Cache 25 aset termasuk MP3, HTTP Range untuk Safari, dokumentasi, privasi serta tes regresi.
+- Isi khutbah/sirah dan Al-Qur’an tidak berubah. Belum dipublikasikan.
+
 ## 1.5.0 — 2026-12-26 (kandidat)
 - Kalender & kegiatan: 11 jenis penanda hari penting Hijriah sipil, 13 tanggal, ringkasan berikutnya, daftar bulanan dan lompat tanggal.
 - 100 kegiatan pribadi lokal: tanggal, jam opsional, kategori, catatan, tambah/ubah/hapus. Ekspor .ics manual, tanpa alarm atau sinkronisasi.

@@ -11,7 +11,7 @@ function search(mode,query,topic,savedOnly,items){
  const input=mode==='asma'?data.names:mode==='hadith'?data.hadiths:all,n=norm(query),tokens=n.split(' ').filter(Boolean),saved=new Set(items);
  return input.filter(x=>{
   if(savedOnly&&!saved.has(x.id))return false;if(topic&&x.topic!==topic)return false;
-  const hay=norm([x.title,x.arabic,x.meaning,x.reference,x.topic,x.number].join(' '));
+  const hay=norm([x.title,x.arabic,x.latin,x.meaning,x.reference,x.topic,x.number].join(' '));
   if(mode==='asma'&&/^\d+$/.test(n))return Number(n)===x.number;
   return tokens.every(t=>hay.includes(t))
  })
@@ -38,7 +38,7 @@ function render(){
   save.onclick=()=>{const next=toggle(localStorage,x.id);if(!next){$('knowledgeStatus').textContent='Gagal menyimpan. Periksa penyimpanan browser.';return}items=next;$('knowledgeStatus').textContent=items.includes(x.id)?'Bacaan disimpan.':'Bacaan dihapus dari simpanan.';render();(list.querySelector('[data-knowledge-id="'+x.id+'"]')||$('knowledgeSaved')).focus()};
   head.append(title,save);card.append(head);
   if(mode==='hadith')card.append(el('p',x.topic+' · '+x.reference,'knowledgeMeta'));
-  const ar=el('p',x.arabic,'knowledgeArabic');ar.dir='rtl';ar.lang='ar';card.append(ar,el('p',x.meaning,'knowledgeMeaning'));
+  const ar=el('p',x.arabic,'knowledgeArabic');ar.dir='rtl';ar.lang='ar';card.append(ar,el('p',mode==='asma'?x.title:x.latin,'knowledgeLatin'),el('p',x.meaning,'knowledgeMeaning'));
   if(mode==='hadith')card.append(link('Baca matan lengkap dan rujukan',x.url));
   list.append(card)
  }
