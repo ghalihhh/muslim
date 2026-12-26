@@ -1,0 +1,11 @@
+PASS 52 khutbah, 52 sirah, 52 kartu; hash naskah cocok dengan sumber terakhir
+PASS 114 surah / 6236 ayat, urutan dan teks/terjemahan tidak berubah
+PASS sintaks seluruh JavaScript
+PASS salat dan kiblat Taipei: 05.15 / 06.37 / 11.55 / 14.52 / 17.12 / 18.29; 286.6°
+PASS salat dan kiblat Surabaya: 03.56 / 05.13 / 11.30 / 14.57 / 17.46 / 18.58; 294.0°
+PASS salat dan kiblat Jakarta: 04.22 / 05.39 / 11.54 / 15.20 / 18.08 / 19.19; 295.1°
+PASS salat dan kiblat Madinah: 05.42 / 07.03 / 12.23 / 15.21 / 17.41 / 18.58; 176.2°
+PASS kalender: simulasi DOM, pergantian bulan, tanggal, integrasi jadwal
+PASS manifest PWA dan dimensi ikon
+PASS simulasi service worker: precache 7 aset, navigasi & app.js saat jaringan gagal
+CATATAN: pengujian UI end-to-end Chromium belum dijalankan karena runtime browser tidak tersedia.
