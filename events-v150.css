@@ -1,0 +1,34 @@
+#eventHome{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-radius:17px;background:var(--paper)}
+#eventHome h2{font-size:22px;color:var(--green);margin:0 0 5px}
+#eventHome .eventHomeRow{display:flex;align-items:center;justify-content:space-between;gap:13px}
+#eventHome p{font-size:14px;margin:4px 0;color:var(--muted);overflow-wrap:anywhere}
+#catalog.khutbahView #eventHome{display:none}
+#calendar #calJumpRow{display:flex;gap:6px;align-items:end;flex-wrap:wrap}
+#calendar #calJumpRow label{display:grid;gap:5px;min-width:0;flex:1;font-size:13px;font-weight:650}
+#calendar #calJump,#eventForm input:not([type=checkbox]),#eventForm textarea,#eventForm select{font:inherit;background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:8px;padding:9px;min-height:42px;min-width:0;max-width:100%;width:100%}
+#calendar #calGrid button{position:relative;min-height:62px;padding-bottom:13px}
+#calendar #calGrid button.hasIslamic::after,#calendar #calGrid button.hasPersonal::before{content:"";width:6px;height:6px;border-radius:50%;position:absolute;bottom:5px;left:calc(50% - 7px);background:var(--gold)}
+#calendar #calGrid button.hasPersonal::before{left:calc(50% + 2px);background:var(--green)}
+#calendar #calGrid button.hasPersonal[aria-pressed=true]::before{background:var(--paper);outline:1px solid var(--paper)}
+#calendar #calGrid button.hasIslamic[aria-pressed=true]::after{background:#f3c778;outline:1px solid #f3c778}
+#calendar .eventLegend{display:flex;gap:13px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 12px}
+#calendar .eventLegend span{display:flex;align-items:center;gap:5px}
+#calendar .eventLegend i{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--gold)}
+#calendar .eventLegend .personalDot{background:var(--green)}
+#calendar .eventSpecial{background:var(--soft);border-left:3px solid var(--gold);padding:10px 13px;border-radius:7px;margin:8px 0}
+#calendar .eventSpecial p{font-size:13px;line-height:1.5;margin:3px 0}
+#calendar .eventItem{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+#calendar .eventItem>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#calendar .eventItem button{font-size:12px;min-height:40px;padding:8px}
+#calendar .eventItem p{margin:4px 0}
+#calendar .eventNoteText{white-space:pre-wrap;font-size:14px}
+#calendar #eventEditor,#calendar #eventMonthDetails{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+#eventForm{display:grid;gap:10px;margin-top:12px}
+#eventForm>label{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
+#eventForm textarea{resize:vertical}
+#calendar #eventMsg{color:var(--gold);font-size:13px;min-height:1.4em}
+#calendar .eventJump{display:grid;grid-template-columns:1fr;gap:2px;text-align:left;width:100%;margin:5px 0;padding:9px 12px;border-color:var(--line)}
+#calendar .eventJump span,#calendar .eventJump small{font-size:12px;color:var(--muted);font-weight:400}
+#calendar .eventJump strong{overflow-wrap:anywhere}
+#calendar #eventExport{min-height:42px}
+@media(max-width:460px){#eventHome{padding:14px}#eventHome h2{font-size:19px}#eventHome .eventHomeRow{align-items:flex-start}#calendar .eventItem{flex-wrap:wrap}#calendar .eventItem>div{flex-basis:100%}#calendar .eventItem button{flex:1}}

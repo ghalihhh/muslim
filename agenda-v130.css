@@ -1,0 +1,26 @@
+#agendaHome{margin:18px 0 8px;padding:19px 20px;background:var(--paper);border:1px solid var(--line);border-radius:17px}
+#agendaHome h2{font-size:22px;margin:0 0 4px;color:var(--green)}
+#agendaHome .agendaHomeRow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#agendaHomeText{margin:0;color:var(--muted);font-size:14px}
+#agendaHome progress,#agenda progress{width:100%;height:10px;accent-color:var(--green);margin:12px 0 0}
+#agendaReminder{margin:12px 0;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:var(--paper);color:var(--green)}
+#agendaReminder p{margin:0 0 8px;overflow-wrap:anywhere}
+#catalog.khutbahView #agendaHome,#catalog.khutbahView #agendaReminder{display:none}
+#agenda .inner{display:block;overflow:auto}
+#agenda .agendaDateRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#agenda .agendaDateRow input{flex:1;min-width:125px;max-width:100%}
+#agenda input:not([type=checkbox]){font:inherit;border:1px solid var(--line);background:var(--paper);color:inherit;padding:9px;border-radius:8px;min-height:42px}
+#agenda label{font-weight:600;font-size:14px}
+#agenda .agendaTask{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+#agenda .agendaCheck{display:flex;align-items:center;gap:10px;flex:1;min-width:0;overflow-wrap:anywhere;min-height:44px}
+#agenda input[type=checkbox]{width:21px;height:21px;flex-shrink:0;accent-color:var(--green)}
+#agenda .agendaTask small{display:block;font-weight:400;color:var(--muted);margin-top:3px}
+#agenda .agendaTask button{font-size:12px;padding:8px 9px;min-height:40px}
+#agendaEditor{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+#agendaForm{display:grid;gap:10px;margin-top:12px}
+#agendaForm>label:not(.agendaRemindLabel){display:grid;gap:4px}
+#agendaForm input{width:100%}
+#agendaForm .agendaRemindLabel{display:flex;align-items:center;gap:8px}
+#agendaMsg{min-height:1.5em;color:var(--gold)}
+#agenda .sub{line-height:1.5}
+@media(max-width:460px){#agendaHome{padding:14px}#agendaHome h2{font-size:19px}#agenda .agendaTask{flex-wrap:wrap}#agenda .agendaCheck{flex-basis:100%}#agenda .agendaTask button{flex:1}}

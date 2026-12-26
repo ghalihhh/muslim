@@ -1,17 +1,32 @@
 {
- "id":"./",
- "name":"Muslim — Sahabat Ibadah, Setiap Hari",
- "short_name":"Muslim",
- "description":"Al-Qur’an, jadwal salat, kiblat, dzikir, doa, tasbih, kalender Hijriah dan Bekal Mimbar.",
- "lang":"id",
- "start_url":"./",
- "scope":"./",
- "display":"standalone",
- "background_color":"#f6f5ef",
- "theme_color":"#07493f",
- "icons":[
-  {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-  {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-  {"src":"./icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
- ]
+  "id": "./",
+  "name": "Muslim — Sahabat Ibadah, Setiap Hari",
+  "short_name": "Muslim",
+  "description": "Sahabat ibadah: Al-Qur’an, salat, kiblat, doa, dzikir, tasbih, Bekal Mimbar, agenda, Pustaka Islam dan kalender kegiatan.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#07493f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

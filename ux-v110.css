@@ -1,0 +1,66 @@
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:#f4f5ef;--line:#dce3db;--gold:#866323;--soft:#eaf1e9}
+body.dark{background:#102520;--line:#39564d;--soft:#203b33}
+#catalog{max-width:1120px;padding:18px 28px 110px}
+.appTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.appTop a{display:flex;align-items:center;gap:10px;text-decoration:none;font:bold 24px/1.05 Georgia,serif;color:var(--green)}
+.appTop img{border-radius:10px}
+.appTop small{display:block;font:500 11px/1.4 system-ui;letter-spacing:0;color:var(--muted);margin-top:3px}
+.appTop button{font-size:14px;border-color:var(--line);background:var(--paper)}
+#catalog header{padding:24px 30px;min-height:168px;border-radius:19px;background:linear-gradient(110deg,#073d37,#096154)}
+#catalog header .brand{margin:0 0 10px}
+#catalog header .brand span{font-size:12px;letter-spacing:0}
+#catalog header strong{font-size:clamp(30px,4.5vw,46px);max-width:75%}
+#catalog header p{margin:10px 0 0;font-size:14px}
+#catalog .hub{padding:0;border:0;background:transparent;margin:25px 0 10px;display:flex;align-items:center;justify-content:space-between}
+#catalog .hub h2,#quickResume h2,#khutbahIntro h2{font-size:24px;line-height:1.15;margin:0}
+#daily{display:grid;grid-template-columns:1fr repeat(3,auto);gap:10px;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:17px;align-items:center}
+#daily .nextInfo{min-width:0;display:block}
+.locLine{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#daily #locBrief{font-size:16px}
+#daily #locationWarning{font-size:11px;background:var(--soft);color:var(--gold);border-radius:5px;padding:4px 6px}
+#daily .nextLabel{display:block;color:var(--muted);font-size:12px;margin-top:10px}
+#daily #nextBrief{display:block;font:600 clamp(20px,2.5vw,32px)/1.25 Georgia,serif;color:var(--green);margin-top:4px}
+#dashTimes{display:grid;grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:5px}
+#dashTimes>div{border:1px solid var(--line);border-radius:9px;padding:9px 4px;text-align:center;min-width:0}
+#dashTimes small{display:block;font:600 11px system-ui;letter-spacing:0;color:var(--muted)}
+#dashTimes strong{display:block;font:600 20px Georgia,serif;margin-top:4px;color:var(--green)}
+#dashTimes .upcoming{background:var(--soft);border-color:var(--green)}
+#daily .prayerNote{grid-column:1/-1;color:var(--muted);margin:0;font-size:11px}
+#catalog #amenu{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 14px}
+#catalog #amenu button{min-height:84px;border-radius:12px;transition:background .15s,border-color .15s}
+#catalog #amenu button:active{transform:translateY(1px)}
+#quickResume{border:0;border-radius:0;background:transparent;padding:0;margin:24px 0}
+.resumeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.resumeGrid button{text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;background:var(--paper);border-color:var(--line);padding:13px 16px;border-radius:12px}
+.resumeGrid strong{font:600 20px Georgia,serif;color:var(--green)}
+.resumeGrid span:first-of-type{grid-column:1;grid-row:2;font-size:13px;color:var(--muted)}
+.resumeGrid span:last-of-type{grid-column:2;grid-row:1/3;color:var(--gold);font-size:22px}
+#catalog:not(.khutbahView) #khutbahPanel{display:none}
+#catalog.khutbahView header,#catalog.khutbahView .hub,#catalog.khutbahView #daily,#catalog.khutbahView #amenu,#catalog.khutbahView #quickResume{display:none!important}
+#khutbahIntro{border:0;background:transparent;padding:0;margin:16px 0 0}
+#khutbahPanel #resume{margin-top:0}
+#khutbahPanel #cards{content-visibility:auto;contain-intrinsic-size:1200px}
+#bottomNav{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 32px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 6px 30px #05221b28;margin:0}
+#bottomNav button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;border:0;border-radius:12px;font:650 12px system-ui;color:var(--muted);padding:7px 2px;min-height:51px}
+#bottomNav button span{font-size:23px;line-height:1;color:inherit}
+#bottomNav button[aria-current=page]{color:var(--green);background:var(--soft)}
+#releaseNotice{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:12;display:flex;align-items:center;gap:8px;justify-content:space-between;width:min(640px,calc(100% - 24px));padding:10px;border-radius:12px;background:var(--paper);border:1px solid var(--green);color:var(--green)}
+#releaseNotice button{background:var(--green);color:var(--paper)}
+.settingRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.settingRow p{margin:4px 0 0}
+#preferences .inner>button,#privacy .inner>button{margin-top:12px}
+#privacy #eraseLocal{color:#b24035}
+body.dark #privacy #eraseLocal{color:#ffb7a8}
+#amalan .searchResult{width:100%;text-align:left}
+#amalan .qtitle{font-size:clamp(22px,4vw,30px)}
+#amalan .unit{scroll-margin-top:12px}
+.toolbar.mimbarFocus .tabs,.toolbar.mimbarFocus #short,.toolbar.mimbarFocus #star{display:none}
+.toolbar.mimbarFocus .row{justify-content:space-between}
+.toolbar.mimbarFocus #mimbarFocus{background:var(--green);color:var(--paper)}
+#appFooter{margin-top:30px}
+@media(max-width:780px){#catalog{padding:12px 16px 108px}#catalog header{min-height:136px;padding:21px 20px}#catalog header strong{font-size:clamp(24px,5.5vw,38px);max-width:80%}#catalog header svg{height:95%;opacity:.6;right:-32px}#daily{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:7px}#daily .nextInfo{grid-column:1/-1}#daily button{font-size:12px;padding:8px 3px;min-height:44px}#dashTimes{grid-template-columns:repeat(3,1fr)}#dashTimes strong{font-size:18px}#catalog #amenu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#catalog #amenu button{min-height:76px}#catalog .hub h2,#quickResume h2,#khutbahIntro h2{font-size:22px}#bottomNav{bottom:0;width:100%;border-radius:18px 18px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-bottom:0}#releaseNotice{bottom:calc(75px + env(safe-area-inset-bottom))}#mimbarFocus{font-size:12px;padding:5px}.toolbar .row{gap:1px}}
+@media(max-width:380px){#catalog{padding-left:10px;padding-right:10px}.appTop button span{display:none}.resumeGrid button{padding:10px;min-height:76px}.resumeGrid strong{font-size:17px}.resumeGrid span:first-of-type{font-size:12px}#bottomNav button{font-size:11px}#dashDate{font-size:10px}.toolbar #short{max-width:72px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{#bottomNav,#releaseNotice,.appTop,#catalog{display:none!important}}
+#bottomNav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

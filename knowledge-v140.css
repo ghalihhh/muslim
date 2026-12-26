@@ -1,0 +1,30 @@
+#knowledgeHome{margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-radius:17px;background:var(--paper)}
+#knowledgeHome h2{font-size:22px;color:var(--green);margin:0 0 12px}
+#knowledgeHome .knowledgeButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#knowledgeHome button{text-align:left;display:grid;gap:5px;padding:13px;border-color:var(--line);min-width:0}
+#knowledgeHome button strong{font-size:16px}
+#knowledgeHome button span{font-size:12px;font-weight:400;color:var(--muted)}
+#catalog.khutbahView #knowledgeHome{display:none}
+#knowledge .inner{overflow:auto;display:block}
+#knowledge .knowledgeTabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+#knowledge button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+#knowledge .knowledgeFilters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+#knowledge .knowledgeFilters label{display:grid;gap:5px;min-width:0;font-size:13px;font-weight:650}
+#knowledge .knowledgeFilters label[hidden]{display:none}
+#knowledge input,#knowledge select{font:inherit;min-height:42px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:inherit;width:100%;padding:9px;min-width:0}
+#knowledgeTopicLabel{grid-column:1/-1}
+#knowledgeCount{font-size:13px;color:var(--muted);margin:12px 0 5px}
+#knowledgeStatus{font-size:13px;color:var(--gold);margin:6px 0}
+#knowledge .knowledgeNote{font-size:13px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--soft);margin:12px 0}
+#knowledge a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#knowledge .knowledgeCard{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px;min-width:0}
+#knowledge .namesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#knowledge .hadithGrid{display:grid;gap:12px}
+#knowledge .knowledgeCardHead{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;min-width:0}
+#knowledge .knowledgeCardHead h3{font-size:16px;margin:0;overflow-wrap:anywhere;color:var(--green)}
+#knowledge .knowledgeCardHead button{white-space:nowrap;font-size:12px;min-height:38px;padding:6px 9px}
+#knowledge .knowledgeArabic{font-family:AmiriQ,Amiri, "Noto Naskh Arabic", serif;font-size:clamp(25px,5vw,35px);line-height:1.8;text-align:right;margin:12px 0;color:var(--green);overflow-wrap:anywhere}
+#knowledge .knowledgeMeaning{font-size:15px;line-height:1.55;margin:6px 0 9px}
+#knowledge .knowledgeMeta{color:var(--muted);font-size:12px;margin:6px 0}
+#knowledgeMore{margin:14px 0;width:100%;min-height:44px}
+@media(max-width:500px){#knowledgeHome{padding:14px}#knowledgeHome h2{font-size:19px}#knowledgeHome button{padding:11px}#knowledge .namesGrid{grid-template-columns:1fr}#knowledge .knowledgeFilters{grid-template-columns:minmax(0,1fr) auto}}

@@ -1,7 +1,62 @@
-# Muslim v1.0.0
+# Muslim v1.5.0 — Islamic Calendar & Events
 **Sahabat Ibadah, Setiap Hari** · 26 Desember 2026
 
 Aplikasi web statis berbahasa Indonesia. Tanpa akun, iklan, backend, API wajib, atau biaya layanan aplikasi. Target: https://ghalihhh.github.io/muslim/
+
+## Pembaruan v1.5.0 — kandidat, belum dipublikasikan
+
+Basis: paket kandidat v1.4.0; tidak mengasumsikan versi sebelumnya telah dipublikasikan. Konten dan seluruh modul lama dipertahankan.
+
+- Kalender Masehi/Hijriah dengan 11 jenis penanda (13 tanggal per tahun Hijriah, karena Tasyrik berlangsung tiga hari): Tahun Baru Hijriah, Asyura, Maulid Nabi, Isra Mikraj, Nisfu Syakban, awal Ramadan, Nuzulul Quran, Idulfitri, Arafah, Iduladha dan Tasyrik. Penanda berbeda dari kegiatan pribadi; tersedia daftar bulanan dan ringkasan per tanggal.
+- Perkiraan menggunakan Intl islamic-civil pada tanggal lokal perangkat, bukan kalender resmi, libur nasional, atau konversi berbasis pengamatan hilal. Bila perangkat tidak mendukung kalender sipil Hijriah, penanda dinonaktifkan tanpa menebak. Tanggal historis peringatan tidak diklaim sebagai tanggal pasti. Awal Ramadan, Syawal dan Zulhijah ikuti hasil penetapan otoritas setempat. Tautan rujukan resmi disediakan; data resmi tidak diunduh atau di-cache.
+- Lompat langsung ke tanggal Masehi 1901–2099; batas navigasi, kalender kabisat dan integrasi jadwal salat/agenda ibadah tetap tersedia. Ringkasan beranda menunjukkan perkiraan hari penting berikutnya dan kegiatan pribadi hari ini atau berikutnya.
+- Kegiatan pribadi satu kali (maksimal 100): nama, tanggal, jam opsional, kategori, catatan opsional; tambah/ubah/hapus; kalender dan daftar bulanan. Catatan tersimpan lokal, tanpa auto-notifikasi atau sinkronisasi.
+- Ekspor seluruh kegiatan pribadi sebagai satu berkas iCalendar (.ics) yang dibuat di browser. Kegiatan tanpa jam adalah sepanjang hari; kegiatan berjam menggunakan waktu floating (jam lokal pada aplikasi penerima), tanpa durasi/alarm. Tidak mengimpor, membagikan atau mengirim data secara otomatis. Setelah ekspor, impor manual ke kalender perangkat; penghapusan lokal tidak menghapus salinan ekspor/import.
+- 21 aset masuk precache. Perubahan kunci penyimpanan hanya menambah muslim-events-v1; kontrol hapus seluruh data mencakup kegiatan. Uji kalender dan format ekspor pada Asia/Jakarta, Asia/Taipei, America/Los_Angeles, dan UTC lulus. Uji impor di aplikasi kalender eksternal belum dilakukan.
+- Rujukan kalender dan batasan metode tersedia di tests/SOURCES-v150.md.
+
+## Riwayat pembaruan v1.4.0
+
+Basis: paket kandidat v1.3.0; tidak mengasumsikan versi sebelumnya telah dipublikasikan. Seluruh 52 khutbah dan sirah, data Al-Qur’an, serta fitur lama dipertahankan.
+
+- Pustaka Islam pada beranda: 99 Asmaul Husna dalam urutan daftar yang lazim digunakan untuk belajar, nama Arab tanpa harakat, Latin sederhana dan padanan makna ringkas. Daftar bukan klaim satu-satunya enumerasi sahih, dan makna bukan tafsir lengkap.
+- 20 hadis pilihan dari Shahih al-Bukhari dan Shahih Muslim, enam kategori: iman dan ibadah, ilmu, akhlak, kehidupan, keluarga, sosial. Setiap kartu berisi petikan matan Arab, ringkasan makna yang disusun untuk aplikasi, nomor riwayat dan tautan ke sumber lengkap. Bukan terjemahan lengkap, sanad atau fatwa.
+- Pencarian nama, Arab, arti, judul, tema, nomor; filter tema hadis; tampilkan 24 kartu per tahap untuk daftar nama. Koleksi tersimpan terpisah dari penanda Al-Qur’an dan tercakup dalam hapus data Muslim.
+- Data lokal tanpa akun, analitik, permintaan API, atau sinkronisasi. Rujukan luar membutuhkan internet. 19 aset masuk precache; modul Pustaka tersedia setelah cache selesai.
+- Sumber konten, batasan dan rujukan semua hadis dijelaskan di tests/CONTENT-SOURCES-v140.md. Pemeriksaan isi terhadap sumber telah dilakukan untuk petikan yang ditampilkan; telaah ulama/editor tetap dianjurkan sebelum publikasi.
+
+## Riwayat pembaruan v1.3.0
+
+Basis: paket kandidat v1.2.0 sebelumnya; tidak mengasumsikan v1.2.0 atau v1.1.0 sudah dipublikasikan. Konten dan fitur terdahulu dipertahankan.
+
+- Beranda menampilkan agenda ibadah pribadi dan jumlah aktivitas yang ditandai. Empat contoh aktivitas dapat diubah/dihapus; tambahkan aktivitas sendiri hingga total 12.
+- Pilih tanggal hari ini atau 30 hari sebelumnya; buka agenda dari kalender. Catatan terpisah untuk setiap tanggal, dan dapat ditandai atau dibatalkan. Perubahan daftar aktivitas berlaku untuk seluruh tanggal. Menghapus aktivitas menghapus catatan terkait. Data lama dibersihkan saat perubahan selanjutnya disimpan. Agenda bukan penilaian ibadah.
+- Pilih jam perangkat dan pengingat opsional per aktivitas. Pengingat visual muncul di beranda saat aplikasi aktif apabila jam telah tiba dan aktivitas belum ditandai. Tombol Abaikan hari ini tidak menandai aktivitas selesai. Pengingat tidak berbunyi, tidak memerlukan izin notifikasi, tidak berjalan saat aplikasi ditutup atau perangkat terkunci, dan tidak mengikuti zona waktu pilihan pada jadwal salat.
+- Semua catatan agenda disimpan lokal tanpa akun, sinkronisasi atau pengiriman ke server. Penghapusan seluruh data Muslim mencakup agenda; preferensi lama tidak diubah.
+- Dua aset tambahan agenda-v130.js/css masuk precache 16 aset. Uji simulasi mencakup perubahan tanggal, daftar, pengingat, penghapusan, kegagalan penyimpanan dan pembaruan cache dari v1.2.0.
+
+## Riwayat pembaruan v1.2.0
+
+Basis: paket v1.1.0 dari snapshot GitHub yang dicatat di bawah. Tidak ada perubahan naskah khutbah, sirah, atau data ayat. Versi ini tidak mengasumsikan v1.1.0 telah dipublikasikan.
+
+- Murottal per ayat: pilih Mishary Rashid Alafasy atau Abu Bakr Ash-Shatri, putar satu ayat, ulang ayat, atau lanjut hingga akhir surah. Pemutaran dipicu pengguna dan mengikuti ayat aktif. Streaming langsung dari EveryAyah; tidak ada berkas rekaman dalam paket, unduhan aplikasi, atau cache audio oleh service worker. Ketersediaan URL/rekaman di perangkat perlu diuji sebelum publikasi.
+- Koleksi hingga 300 ayat tersimpan, berbeda dari penanda terakhir membaca. Buka Tersimpan, lompat ke ayat, atau hapus. Penyimpanan lokal, termasuk dalam kontrol hapus data.
+- 22 pilihan doa (12 sebelumnya ditambah 10 pilihan ayat lengkap yang memuat doa), pencarian judul, rujukan surah/ayat. Tidak menambahkan transliterasi yang belum diverifikasi.
+- Pencarian referensi mendukung format QS 2:255.
+- Kebijakan privasi dan ketentuan penggunaan terpisah, tersedia offline; penjelasan permintaan eksternal untuk audio.
+- Precache 14 aset, migrasi dari v1.0.0 dan pembaruan dari v1.1.0 mempertahankan kunci penyimpanan terdahulu.
+
+## Riwayat pembaruan v1.1.0
+
+Basis: snapshot ZIP repositori ghalihhh/muslim branch main, commit `20e735441b00c43c3d9fc8a15c4703394c250f6a` (diunduh dari GitHub; situs publik v1.0.0 diaudit 26 Desember 2026).
+
+- Beranda ringkas dengan tanggal, estimasi salat berikutnya, enam waktu salat, lokasi contoh/terpilih, akses cepat dan kartu lanjut membaca.
+- Navigasi bawah Beranda, Qur’an, Salat, Khutbah, Setelan; Bekal Mimbar menjadi halaman katalog tersendiri. Deep link #tema1...#tema52 dipertahankan.
+- Fokus mimbar menyederhanakan toolbar; semua naskah, sirah, pengaturan baca dan cetak tetap tersedia.
+- Pencarian khutbah mendukung beberapa kata; Al-Qur’an mendukung nama surah, nomor dan referensi seperti 2:255 serta teks/terjemahan. Maksimal 75 hasil teks ditampilkan, jumlah total tetap diinformasikan.
+- Data Quran dipindah secara identik ke quran-v110.js, dimuat saat diperlukan dan masuk precache PWA. HTML awal turun dari 3.57 MB menjadi sekitar 0.93 MB (sekitar 74% lebih kecil); jumlah total aset offline tidak turun sebesar itu. Tasbih tidak perlu memuat data Quran.
+- Pengaturan terpusat, penghapusan lokasi/data aplikasi dengan konfirmasi kedua. Kunci penyimpanan versi lama tetap dipakai; data situs lain tidak dihapus.
+- Pembaruan PWA ber-cache versi, pemeriksaan rilis, dan tombol pembaruan. Migrasi pertama dari v1.0.0 mengaktifkan worker baru setelah precache berhasil, tanpa memaksa tab lama reload. Refresh sekali setelah deployment bila masih melihat versi lama.
 
 ## Modul
 - **Bekal Mimbar** — 52 khutbah dan 52 kisah sirah, dipertahankan persis dari Khutbah-Jumat.html versi 7 yang tersimpan. Pencarian, kategori, favorit, posisi baca, penanda penyampaian, ukuran huruf, mode gelap, pengaturan Latin/arti dan cetak.
@@ -9,17 +64,17 @@ Aplikasi web statis berbahasa Indonesia. Tanpa akun, iklan, backend, API wajib, 
 - **Salat** — pilihan kota Indonesia, Taiwan dan beberapa kota lain, koordinat manual, geolokasi opsional, pilihan zona waktu, metode perhitungan, Asar standar/Hanafi, tanggal, hitung mundur dan estimasi sepertiga malam terakhir. Taipei merupakan lokasi contoh awal; ubah lokasi sebelum menggunakan.
 - **Kiblat** — sudut dari utara sejati dan diagram statis; bukan kompas sensor.
 - **Dzikir** — pilihan enam bacaan masing-masing sesi pagi/petang, penghitung dan penyimpanan per tanggal.
-- **Doa** — 12 pilihan, dua doa hadis dengan Arab, Latin, dan arti; 10 pilihan ayat Al-Qur’an dengan Arab dan terjemahan.
+- **Doa** — 22 pilihan, dua doa hadis dengan Arab, Latin, dan arti; 20 pilihan ayat Al-Qur’an dengan Arab dan terjemahan.
 - **Tasbih** — lima pilihan bacaan, penghitung terpisah, target 33/34/100 atau bebas, kurangi/reset, penyimpanan lokal.
 - **Kalender** — tampilan Gregorian/Hijriah sipil per bulan dan tautan ke jadwal salat tanggal pilihan.
-- **PWA** — cache lokal aplikasi dan ikon pemasangan; sumber eksternal hanya dibuka jika pengguna mengeklik tautan.
+- **PWA** — cache lokal aplikasi dan ikon pemasangan; sumber eksternal hanya dibuka jika pengguna mengeklik tautan atau memilih memutar murottal.
 
 ## Publikasi melalui GitHub Pages
 
 1. Ekstrak ZIP. Isi root ZIP harus menjadi root repositori, bukan subfolder tambahan.
 2. Buka https://github.com/ghalihhh/muslim atau buat repositori bernama `muslim` jika belum ada. Periksa terlebih dahulu jika repositori sudah berisi file yang harus dipertahankan.
-3. Unggah semua file termasuk folder `icons/` dan `.nojekyll` ke branch `main`. Commit changes. Folder `tests/` opsional untuk situs, tetapi sebaiknya dipertahankan untuk pengembangan.
-4. Pada **Settings → Pages**, pilih sumber **Deploy from a branch**, branch **main**, folder **/(root)**, simpan.
+3. **Untuk menguji tanpa publikasi, jalankan lokal terlebih dahulu.** Jika mengganti situs publik, commit ke main akan memicu deployment; lakukan hanya setelah paket disetujui. Unggah semua file termasuk folder `icons/` dan `.nojekyll` ke branch `main`. Commit changes. Folder `tests/` opsional untuk situs, tetapi sebaiknya dipertahankan untuk pengembangan.
+4. Jika GitHub Pages sudah aktif, jangan mengubah konfigurasi yang berfungsi. Pada repositori baru, pada **Settings → Pages**, pilih sumber **Deploy from a branch**, branch **main**, folder **/(root)**, simpan.
 5. Setelah deployment selesai, buka https://ghalihhh.github.io/muslim/ melalui HTTPS. Periksa status instalasi/cache di **Tentang & instalasi**.
 6. Uji ulang di perangkat nyata: Android Chrome, iOS Safari, desktop; setelah kunjungan pertama berhasil, matikan koneksi dan buka ulang. Pada iOS gunakan Bagikan → Tambah ke Layar Utama.
 
@@ -28,7 +83,7 @@ Alternatif Git dari folder hasil ekstrak (gunakan hanya untuk repo baru; jangan 
 ```bash
 git init -b main
 git add .
-git commit -m "Release Muslim v1.0.0"
+git commit -m "Release Muslim v1.5.0"
 git remote add origin https://github.com/ghalihhh/muslim.git
 git push -u origin main
 ```
@@ -46,6 +101,14 @@ Buka http://localhost:8080. Membuka index.html langsung dapat menampilkan konten
 Validasi tanpa browser, Node.js 18+:
 ```bash
 node tests/validate.cjs
+node tests/reader-sim.cjs
+node tests/ux-sim.cjs
+node tests/sw-lifecycle.cjs
+node tests/audio-sim.cjs
+node tests/agenda-sim.cjs
+node tests/knowledge-sim.cjs
+node tests/events-sim.cjs
+python tests/http-assets.py
 ```
 
 Smoke test browser (opsional; memerlukan Playwright dan Chromium):
@@ -56,7 +119,11 @@ node tests/smoke.cjs
 ```
 Untuk Chromium yang sudah ada, set CHROMIUM_PATH ke executable sebelum menjalankan smoke test. Jangan commit node_modules. Script smoke menyediakan server lokal dengan subpath /muslim/ dan menulis tangkapan layar ke /tmp.
 
-**Status saat pengemasan:** validasi data, sintaks, perhitungan salat/kiblat, kalender dengan DOM simulasi, manifest dan service worker dengan cache simulasi lulus (lihat tests/TEST-RESULTS.txt). Browser end-to-end belum dapat dijalankan karena executable Chromium tidak tersedia dan preview browser terpisah tidak dapat mengakses server lokal. UI, GPS nyata, instalasi perangkat, cetak, dan reload offline browser nyata perlu verifikasi. Paket belum dipublikasikan.
+**Status saat pengemasan:** Situs publik v1.0.0 berhasil dibuka dan modul dasar diperiksa di browser. Paket baru v1.5.0 lulus uji hash artikel dan Quran, sintaks, penghitungan salat/kiblat, serta simulasi reader, navigasi, preferensi, kalender, manifest, cache, siklus pembaruan, koleksi ayat, pencarian doa dan logika murottal, agenda harian, pengingat visual, serta pustaka (jumlah nama/hadis, pencarian, filter, penyimpanan, dan pagination). 21 aset diverifikasi melalui HTTP lokal. Pengujian kalender, kegiatan dan format iCalendar lulus simulasi. Streaming langsung belum diuji. Lihat `tests/TEST-RESULTS.txt`. Browser end-to-end versi baru belum dapat dijalankan: Chromium lokal tidak tersedia, unduhan runtime gagal, dan browser terpisah tidak dapat membuka localhost. Uji visual ukuran layar, GPS, cetak, nyata reload offline, instalasi perangkat, dan pembaruan dari versi lama harus diverifikasi sebelum produksi. Paket ini kandidat rilis yang belum dipublikasikan.
+
+**Uji manual sebelum main:** buka kalender, lompat ke 6 Januari 2027 (perkiraan sipil 27 Rajab 1448, bukan tanggal resmi), tambah/ubah/hapus kegiatan, cek titik penanda, bandingkan dengan kalender pemerintah resmi, unduh .ics dan impor secara manual pada aplikasi kalender. Periksa jam, tanggal, Unicode, dan ekspor catatan pribadi.  buka Pustaka Islam, cari 99, nama Arab, kata arti, hadis 5971, pilih tema Keluarga, simpan/hapus dan reload offline. Uji pembacaan Arab, tombol rujukan, layar kecil dan mode gelap.  buka agenda, tambah/ubah/hapus aktivitas, beri tanda, mundur satu tanggal, pilih tanggal dari kalender, isi jam yang sudah tiba dan abaikan pengingat, reload dan buka offline. Uji perangkat dengan jam yang berbeda dan saat pergantian tanggal; pengingat hanya tampil di beranda saat aplikasi aktif.  uji lebar 320/360/390 px dan desktop, buka seluruh modul, ubah ukuran bacaan, coba tema 52 dan tautan langsung, cari 2:255 dan kata "sabar", tandai Qur’an dan khutbah, simpan dua ayat berbeda, buka koleksi, hapus salah satu, cari doa Yunus, coba murottal kedua qari dan tiga mode (uji juga stop, perpindahan surah, tutup dialog dan offline), pindah halaman, pilih lokasi serta cek kalender. Pastikan progress/tasbih tetap setelah reload; matikan jaringan setelah cache siap, reload, dan buka Quran serta khutbah. Uji Chrome Android, Safari iOS dan desktop. Verifikasi metode serta jadwal dengan otoritas/masjid setempat.
+
+**Rollback:** simpan commit sebelumnya di GitHub; jika pembaruan menimbulkan masalah, revert commit pembaruan melalui GitHub. Untuk memastikan cache klien berpindah ke rilis rollback, gunakan versi cache baru (misalnya 1.5.1-rollback) dan cocokkan penanda muslim-release serta daftar asetnya. Jangan mencoba menghapus seluruh data pengguna untuk memaksa pembaruan.
 
 ## Lisensi dan sumber
 
@@ -68,8 +135,8 @@ Untuk Chromium yang sudah ada, set CHROMIUM_PATH ke executable sebelum menjalank
 
 ## Catatan penggunaan dan privasi
 
-Jadwal dan Hijriah adalah estimasi, bukan penetapan resmi. Sesuaikan lokasi dan metode dengan pedoman otoritas/masjid. Data pilihan, favorit, penanda dan hitungan tinggal di localStorage; tidak ada akun, analitik atau sinkronisasi. Hapus data situs pada browser untuk menghapus semuanya. Lokasi disimpan hanya apabila opsi mengingat lokasi dicentang. Tautan luar tunduk pada kebijakan masing-masing situs. Browser dapat menghapus cache saat penyimpanan terbatas. Konten internal tersedia offline setelah cache berhasil, sumber eksternal membutuhkan internet.
+Jadwal dan Hijriah adalah estimasi, bukan penetapan resmi. Sesuaikan lokasi dan metode dengan pedoman otoritas/masjid. Data pilihan, favorit, penanda dan hitungan tinggal di localStorage; tidak ada akun, analitik atau sinkronisasi. Hapus data situs pada browser untuk menghapus semuanya. Lokasi disimpan hanya apabila opsi mengingat lokasi dicentang. Tautan luar tunduk pada kebijakan masing-masing situs. Browser dapat menghapus cache saat penyimpanan terbatas. Konten internal tersedia offline setelah cache berhasil, sumber eksternal termasuk murottal membutuhkan internet. Lihat PRIVACY.html dan TERMS.html. Kebijakan dan hak streaming perlu ditinjau pemilik proyek sebelum publikasi.
 
 ## Pemeliharaan
 
-index.html memuat seluruh naskah, CSS dan data Al-Qur’an secara lokal. app.js memuat integrasi kalender dan instalasi. sw.js mendefinisikan daftar aset cache. Untuk rilis baru, naikkan versi di footer, manifest bila perlu, nama cache pada sw.js, dan CHANGELOG; pastikan cache baru berhasil dibuat sebelum cache lama diganti. Ulangi validasi konten dan smoke test.
+index.html memuat seluruh naskah, CSS dasar, dan logika ibadah lokal. quran-v110.js menyimpan data Quran persis tanpa transformasi. ux-v110.css/js adalah lapisan dashboard dan navigasi; app.js memuat kalender serta instalasi. events-v150.js/css adalah penanda Hijriah, kegiatan lokal dan ekspor iCalendar; app.js menyediakan navigasi tanggal kalender. knowledge-data-v140.js menyimpan konten pustaka; knowledge-v140.js/css memuat UI dan penyimpanan lokal. agenda-v130.js/css adalah agenda dan pengingat lokal; recitation-v120.js adalah pemutar streaming; reader-v120.css adalah gaya bacaan tambahan. PRIVACY.html dan TERMS.html menjelaskan penggunaan dan data. sw.js mendefinisikan daftar aset cache. Untuk rilis baru, naikkan versi di footer, meta muslim-release, manifest bila perlu, nama cache dan validasi rilis pada sw.js, status cache pada app.js, dan CHANGELOG; pastikan cache baru berhasil dibuat sebelum cache lama diganti. Ulangi validasi konten dan smoke test.
